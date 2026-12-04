@@ -12,6 +12,12 @@ A browser sci-fi shooter mixing arena combat, objective modes and a 5-chapter st
 | Missions | Hold the Line, Data Run, Hive Buster |
 | Story: *Operation Planetfall* | 5 chapters with cutscenes, dialogue and a final boss; chapters unlock in order |
 
+## Maps
+Dusk Mesa · Fallen City (3-lane) · Frostbite Station · Temple of Vines · Atomic Acres · Shatter Island (Sky Drop) · **Bastion Gorge** (Halo-style symmetric canyon, two fortresses, center tower) · **Dockside** (CoD-style 3-lane container yard)
+
+## Graphics (v20)
+Shader sky with sun and drifting clouds · height fog with sun glow · slope-blended rock and ground detail · per-map color grading and vignette · real gun models in first person · bloom on High quality.
+
 ## Moves
 Dash (Q / LB) · Power Slam (melee in the air) · Combat dive (Ctrl or H / L3 while sprinting) · Shoulder charge (sprint + V / B) · Ziplines (E / hold X) · Launch pads
 
