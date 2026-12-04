@@ -1448,7 +1448,7 @@ function pollPad(){const gp=getPad();
     if(pr(3))swapW();if(pr(4))dash();if(pr(11))playerNade();if(pr(5))useAbility();if(pr(12))useStreak();if(pr(14))buildPiece('wall');if(pr(15))buildPiece('ramp');if(pr(13))buildPiece('floor');
     if(pr(8)){$('tabBody').innerHTML=boardHTML();$('tab').style.display='grid'}if(rl(8))$('tab').style.display='none';
     if(pr(9))pause();
-  }else if(pr(1)&&(state==='end'||state==='paused')){toMenu()}else if(pr(0)||pr(9)){if(CINE){cineEnd();return}if(state==='paused')resume();else if(state==='menu'||state==='end'){audio();if(state==='end')storyAdvance();openLoad('start')}}
+  }else if(pr(1)&&(state==='end'||state==='paused')){toMenu()}else if(pr(0)||pr(9)){if(CINE){cineEnd();pad.prev=gp.buttons.map(x=>x.pressed||x.value>.5);return}if(state==='paused')resume();else if(state==='menu'||state==='end'){audio();if(state==='end')storyAdvance();openLoad('start')}}
   pad.prev=gp.buttons.map(x=>x.pressed||x.value>.5)}
 function padLook(dt){if(!pad.on||!(pad.rx||pad.ry)||!P.alive)return;let k=sens*.55*(camera.fov/75);
   const f=new V3(0,0,-1).applyQuaternion(camera.quaternion);
