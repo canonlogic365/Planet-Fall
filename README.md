@@ -18,6 +18,9 @@ Dusk Mesa · Fallen City (3-lane) · Frostbite Station · Temple of Vines · Ato
 ## Graphics (v20)
 Shader sky with sun and drifting clouds · height fog with sun glow · slope-blended rock and ground detail · per-map color grading and vignette · real gun models in first person · bloom on High quality.
 
+## Phone / tablet
+Touch controls turn on automatically on touchscreens (force with `?touch=1`): floating joystick on the left (push to the edge to sprint), drag the right side to look, FIRE (tap = one shot, hold = auto; firing auto-zooms and pulls aim onto the nearest visible enemy), JUMP (hold for jetpack), SCOPE, RELOAD, MELEE, NADE, DASH, SWAP, STREAK, and a USE button that appears near pickups, vehicles and ziplines. Turn the phone sideways.
+
 ## Moves
 Dash (Q / LB) · Power Slam (melee in the air) · Combat dive (Ctrl or H / L3 while sprinting) · Shoulder charge (sprint + V / B) · Ziplines (E / hold X) · Launch pads
 
