@@ -17,11 +17,17 @@ async def main():
             st = await ev("(()=>{" + TICK.format(n=60) + "return __pf.state})()")
             ok = st in ('play', 'end'); print(f"{'PASS' if ok else 'FAIL'} mode {m}: state={st}")
             if not ok: fails.append(m)
-        for mp in ['mesa','city','frost','jungle','acres','gorge','docks']:
+        for mp in ['mesa','city','frost','jungle','acres','gorge','docks','neon','ironworks','outpost','relic','tidal','dropzone']:
             await ev(f"__pf.toMenu();__pf.opt.mode='slayer';__pf.opt.map='{mp}';__pf.openLoad('start');__pf.deploy()")
             st = await ev("(()=>{" + TICK.format(n=60) + "return __pf.state})()")
             ok = st in ('play', 'end'); print(f"{'PASS' if ok else 'FAIL'} map {mp}: state={st}")
             if not ok: fails.append(mp)
+        for mp in ['acres','tidal','neon']:
+            await ev(f"__pf.toMenu();__pf.opt.mode='br';__pf.opt.map='{mp}';__pf.openLoad('start');__pf.deploy()")
+            r = await ev("(()=>{for(let i=0;i<900;i++){__pf.state='play';__pf.update(1/30)}return __pf.MAPID+':'+__pf.units.filter(u=>u.alive&&!u.drop).length+'/'+__pf.units.filter(u=>u.alive).length})()")
+            mp2, cnt = r.split(':'); landed, alive = map(int, cnt.split('/'))
+            ok = mp2 == mp and landed == alive and alive > 1; print(f"{'PASS' if ok else 'FAIL'} sky drop on {mp}: {landed}/{alive} landed")
+            if not ok: fails.append('br-'+mp)
         await ev("__pf.toMenu();__pf.opt.mode='slayer';__pf.opt.map='mesa';__pf.openLoad('start');__pf.deploy()")
         r = await ev("(()=>{const P=__pf.P;P.x=-20;P.z=0;P.y=__pf.H(-20,0);P.alive=true;__pf.turPlace();const T=__pf.TURS[0];T.kills=10;" + TICK.format(n=3) + "return __pf.TURS.length})()")
         print(('PASS' if r == 0 else 'FAIL') + ' sentry expires at 10 kills')

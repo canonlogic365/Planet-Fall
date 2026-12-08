@@ -13,7 +13,9 @@ A browser sci-fi shooter mixing arena combat, objective modes and a 5-chapter st
 | Story: *Operation Planetfall* | 5 chapters with cutscenes, dialogue and a final boss; chapters unlock in order |
 
 ## Maps
-Dusk Mesa · Fallen City (3-lane) · Frostbite Station · Temple of Vines · Atomic Acres · Shatter Island (Sky Drop) · **Bastion Gorge** (Halo-style symmetric canyon, two fortresses, center tower) · **Dockside** (CoD-style 3-lane container yard)
+Dusk Mesa · Fallen City (3-lane) · Frostbite Station · Temple of Vines · Atomic Acres · Shatter Island (Sky Drop) · **Bastion Gorge** (Halo-style symmetric canyon, two fortresses, center tower) · **Dockside** (CoD-style 3-lane container yard) · **Neon Heights** (night city, neon shops) · **Ironworks** (foundry, catwalk, molten pit) · **Outpost Zero** (snowy WWII trenches, comms tower) · **Relic Valley** (desert oasis, alien arches) · **Tidal Fort** (island sea fort)
+
+Sky Drop works on every map: the storm, drop ship, loot and map screen scale to the map's size.
 
 ## Graphics (v20)
 Shader sky with sun and drifting clouds · height fog with sun glow · slope-blended rock and ground detail · per-map color grading and vignette · real gun models in first person · bloom on High quality.
