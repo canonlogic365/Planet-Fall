@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<title>Planetfall v24 | Neon Heights</title><link rel="manifest" href="manifest.json"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#0a0e1e"><meta name="apple-mobile-web-app-capable" content="yes">
+<title>Planetfall v25 | Frontier</title><link rel="manifest" href="manifest.json"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#0a0e1e"><meta name="apple-mobile-web-app-capable" content="yes">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Black+Ops+One&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -89,7 +89,7 @@ tr.me td{color:#ffe066}
 .load{max-width:900px}.load h2{font:clamp(34px,6vw,56px)/1 "Black Ops One",sans-serif;margin:0 0 12px;color:#ffb25a}
 .lgrid{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:16px;align-items:start;text-align:left}
 @media(max-width:700px){.lgrid{grid-template-columns:minmax(0,1fr)}#pv{max-width:200px;margin:0 auto}}
-#pv{width:100%;aspect-ratio:13/17;background:radial-gradient(#ffffff14,#0000 70%),#0006;border:1px solid #5fd3ff44;display:block}
+#pv{width:100%;aspect-ratio:13/17;background:radial-gradient(ellipse at 50% 38%,#3b5565,#142533 57%,#080f19 100%);border:1px solid #5fd3ff44;display:block}
 .lrow{display:grid;grid-template-columns:110px 44px minmax(0,1fr) 44px;align-items:center;gap:6px;padding:6px 8px;border:1px solid #ffffff14;background:#ffffff08;margin-bottom:6px;cursor:default}
 .lrow.foc{border-color:#ffb25a;background:#ffb25a1f}
 .lrow>span{font:700 14px Rajdhani;color:#9fb3c8;letter-spacing:1px}
@@ -176,7 +176,7 @@ body.touch #tip{bottom:auto!important;top:38%!important}
     <div class="opt" style="flex-wrap:wrap"><span>Missions</span><div class="seg" id="oMis"><button data-v="m1">🎯 1 · Hold the Line</button><button data-v="m2">🎯 2 · Data Run</button><button data-v="m3">🎯 3 · Hive Buster</button></div></div>
     <div class="opt" style="flex-wrap:wrap"><span>Story</span><div class="seg" id="oStory"><button data-v="s1" data-t="📖 1 · Crash Landing">📖 1 · Crash Landing</button><button data-v="s2" data-t="📖 2 · Lost Signal">📖 2 · Lost Signal</button><button data-v="s3" data-t="📖 3 · Walker Awakens">📖 3 · Walker Awakens</button><button data-v="s4" data-t="📖 4 · Hive Buster">📖 4 · Hive Buster</button><button data-v="s5" data-t="📖 5 · The Overlord">📖 5 · The Overlord</button></div></div>
     <div class="opt" style="flex-wrap:wrap"><span>Smashball team</span><div class="seg" id="oSide"><button data-v="troop">🪖 Troopers</button><button data-v="hero">🦸 Heroes</button></div><small style="flex-basis:100%;text-align:left;font:600 13px Rajdhani;color:#b9a9d6">Pick what your team plays as — the other team is the opposite</small></div>
-    <div class="opt" style="flex-wrap:wrap"><span>Map</span><button type="button" id="v23Browse" hidden>V24 / Browse maps · <span id="v23MapCurrent"></span></button><div class="seg" id="oMap"><button data-v="mesa">Dusk Mesa</button><button data-v="city">Fallen City</button><button data-v="frost">Frostbite</button><button data-v="jungle">Temple</button><button data-v="acres">Atomic Acres</button><button data-v="gorge">⭐ Bastion Gorge</button><button data-v="docks">⭐ Dockside</button><button data-v="neon">🌃 Neon Heights</button><button data-v="ironworks">🏭 Ironworks</button><button data-v="outpost">❄️ Outpost Zero</button><button data-v="relic">🏜️ Relic Valley</button><button data-v="tidal">🏰 Tidal Fort</button><button data-v="dropzone">🏝️ Shatter Island</button></div><small id="mapDesc" style="flex-basis:100%;text-align:left;font:600 14px Rajdhani;color:#b9a9d6"></small></div>
+    <div class="opt" style="flex-wrap:wrap"><span>Map</span><button type="button" id="v23Browse" hidden>V25 / Browse maps · <span id="v23MapCurrent"></span></button><div class="seg" id="oMap"><button data-v="mesa">Dusk Mesa</button><button data-v="city">Fallen City</button><button data-v="frost">Frostbite</button><button data-v="jungle">Temple</button><button data-v="acres">Atomic Acres</button><button data-v="gorge">⭐ Bastion Gorge</button><button data-v="docks">⭐ Dockside</button><button data-v="neon">🌃 Neon Heights</button><button data-v="ironworks">🏭 Ironworks</button><button data-v="outpost">❄️ Outpost Zero</button><button data-v="relic">🏜️ Relic Valley</button><button data-v="tidal">🏰 Tidal Fort</button><button data-v="dropzone">🏝️ Shatter Island</button></div><small id="mapDesc" style="flex-basis:100%;text-align:left;font:600 14px Rajdhani;color:#b9a9d6"></small></div>
     <div class="opt"><span>Enemy skill</span><div class="seg" id="oDiff"><button data-v="easy">Easy</button><button data-v="normal" class="on">Normal</button><button data-v="hard">Legendary</button></div></div>
     <div class="opt"><span>Teams</span><div class="seg" id="oSize"><button data-v="4">4v4</button><button data-v="6" class="on">6v6</button><button data-v="8">8v8</button></div></div>
     <div class="opt"><span>Party Mode 🎉 <small style="opacity:.75">confetti headshots</small></span><div class="seg" id="oParty"><button data-v="on" class="on">On</button><button data-v="off">Off</button></div></div>
@@ -190,9 +190,9 @@ body.touch #tip{bottom:auto!important;top:38%!important}
   <div class="keys"><span><kbd>WASD</kbd>move</span><span><kbd>Space</kbd>jump</span><span><kbd>Shift</kbd>sprint</span><span><kbd>Click</kbd>fire</span><span><kbd>Right-click</kbd>zoom</span><span><kbd>R</kbd>reload</span><span><kbd>E</kbd>pick up</span><span><kbd>G</kbd>grenade</span><span><kbd>Q</kbd>dash</span><span><kbd>Ctrl</kbd>/<kbd>H</kbd> combat dive · L3 twice on pad</span><span><kbd>Shift</kbd>+<kbd>V</kbd> shoulder charge</span><span><kbd>V</kbd> in the air · power slam</span><span><kbd>E</kbd> at a pole · zipline</span><span><kbd>F</kbd>armor ability</span><span><kbd>V</kbd>melee</span><span><kbd>1</kbd><kbd>2</kbd> / wheel swap</span><span><kbd>Tab</kbd>scores</span><span><kbd>E</kbd>drive vehicle</span><span><kbd>T</kbd>killstreak</span><span><kbd>Z</kbd>wall <kbd>C</kbd>ramp <kbd>X</kbd>floor</span></div>
   <div class="keys"><span>🎮 <b>RT</b> fire</span><span><b>LT</b> zoom</span><span><b>A</b> jump</span><span><b>B</b> melee</span><span><b>X</b> reload · hold to pick up</span><span><b>Y</b> swap</span><span><b>LB</b> dash</span><span><b>B</b> in the air · power slam</span><span><b>R3</b> grenade</span><span><b>RB</b> armor ability</span><span><b>Hold X</b> drive / exit vehicle</span><span><b>D-pad ↑</b> killstreak</span><span><b>D-pad ← → ↓</b> wall · ramp · floor</span></div>
 </div></div>
-<dialog id="v23Maps" aria-labelledby="v23SelectTitle"><div class="v23-shell"><div class="v23-head"><div><div class="v23-kicker">Planetfall v24 / Map selection</div><h2 id="v23SelectTitle">Level selector</h2></div><button type="button" id="v23Close">Close</button></div><div class="v23-feature"><img id="v23Hero" draggable="false" alt=""><div><span class="v23-kicker" id="v23MapNumber"></span><div id="v23MapName" aria-live="polite"></div><p id="v23Terrain"></p></div></div><div id="v23Cards" role="group" aria-label="Available maps"></div><div class="v23-footer"><div class="v23-actions"><button type="button" id="v23Prev">Previous</button><button type="button" id="v23Next">Next</button></div><div class="v23-actions"><button type="button" id="v23Select">Select map</button><button type="button" id="v23Deploy">Deploy…</button></div><div class="v23-help">Tap or swipe • Arrows to browse • Xbox: A Select, B Back, Start Deploy</div></div></div></dialog>
+<dialog id="v23Maps" aria-labelledby="v23SelectTitle"><div class="v23-shell"><div class="v23-head"><div><div class="v23-kicker">Planetfall v25 / Map selection</div><h2 id="v23SelectTitle">Level selector</h2></div><button type="button" id="v23Close">Close</button></div><div class="v23-feature"><img id="v23Hero" draggable="false" alt=""><div><span class="v23-kicker" id="v23MapNumber"></span><div id="v23MapName" aria-live="polite"></div><p id="v23Terrain"></p></div></div><div id="v23Cards" role="group" aria-label="Available maps"></div><div class="v23-footer"><div class="v23-actions"><button type="button" id="v23Prev">Previous</button><button type="button" id="v23Next">Next</button></div><div class="v23-actions"><button type="button" id="v23Select">Select map</button><button type="button" id="v23Deploy">Deploy…</button></div><div class="v23-help">Tap or swipe • Arrows to browse • Xbox: A Select, B Back, Start Deploy</div></div></div></dialog>
 <div class="ov" id="ovLoad" hidden><div class="card load"><h2>LOADOUT</h2>
-  <div class="lgrid"><canvas id="pv" width="260" height="340" aria-label="Soldier preview"></canvas><div id="lrows"></div></div>
+  <div class="lgrid"><canvas id="pv" width="260" height="340" aria-label="Frontier armor preview"></canvas><div id="lrows"></div></div>
   <button class="play" id="bDeploy" style="margin-top:14px">DEPLOY</button><p class="sub" style="font-size:15px;margin:10px 0 0">🎮 D-pad ↑↓ pick a row · ←→ change · A deploy</p></div></div>
 <div class="ov" id="ovPause" hidden><div class="card"><h1 style="font-size:clamp(44px,8vw,76px)">PAUSED</h1><p class="sub">Click, or press A / Start on the controller.</p><button class="play" id="bResume">RESUME</button><br><button class="ghost" id="bQuit">QUIT TO MENU</button><p class="sub" style="font-size:14px">Controller: B to quit</p></div></div>
 <div class="ov" id="ovEnd" hidden><div class="card"><h1 id="endT">VICTORY</h1><p class="sub" id="endS"></p><div class="board" id="endBoard"></div><button class="play" id="bAgain" style="margin-top:14px">REDEPLOY</button><br><button class="ghost" id="bMenu">CHANGE MAP / MODE</button><p class="sub" style="font-size:15px">Controller: A redeploy · B change map / mode</p></div></div>
@@ -210,6 +210,7 @@ window.addEventListener('error',e=>{__errs.push((e.message||'error')+' @'+(e.lin
 <script src="js/suit.js"></script>
 <script src="js/post.js"></script>
 <script src="js/v24.js"></script>
+<script src="js/v25.js"></script>
 <script src="js/v23-visual.js"></script>
 <script src="js/v23-selector.js"></script>
 <script>
@@ -813,7 +814,7 @@ function brDropUnit(u,dt){if(u.drop==='ship'){u.x=BR.pos.x;u.y=BR.pos.y;u.z=BR.p
   const dx=u.tx-u.x,dz=u.tz-u.z,d=Math.hypot(dx,dz)||1,k=Math.min(1,d/8);const alt=u.y-H(u.x,u.z);
   if(u.drop==='fall'&&alt<34+(u.jumpT%7)){u.drop='glide';u.glider.visible=true}
   brDropMove(u,dx/d*k,dz/d*k,dt);u.face=Math.atan2(u.vx,u.vz);
-  if(u.g){u.g.position.set(u.x,u.y,u.z);u.g.rotation.y=u.face;if(u.glb)glbPose(u)}
+  if(u.g){u.g.position.set(u.x,u.y,u.z);u.g.rotation.y=u.face;if(u.glb)glbPose(u,dt)}
   if(u.glider&&u.glider.visible){u.glider.position.set(u.x,u.y,u.z);u.glider.rotation.y=u.face}}
 function brPost(dt){if(!BR.dir)return;BR.t+=dt;BR.pos.copy(BR.start).addScaledVector(BR.dir,BR.spd*BR.t);
   if(DSHIP){DSHIP.position.copy(BR.pos);DSHIP.visible=BR.t<BR.dur+10}
@@ -904,7 +905,7 @@ const KIND={player:{hp:100,sh:70,spd:6,sc:1},marine:{hp:100,sh:50,spd:5.2,sc:1},
 const units=[],hitMeshes=[];let P;
 function tagTex(txt,col){const c=document.createElement('canvas');c.width=256;c.height=64;const g=c.getContext('2d');g.font='700 34px Rajdhani, sans-serif';g.textAlign='center';g.textBaseline='middle';
   g.lineWidth=6;g.strokeStyle='#000a';g.strokeText(txt,128,34);g.fillStyle=col;g.fillText(txt,128,34);const t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;return t}
-function makeModel(u){const g=new THREE.Group(),body=new THREE.Group();g.add(body);body.scale.setScalar(u.sc);u.body=body;u.parts=[];u.glb=null;
+function makeModel(u){const g=new THREE.Group(),body=new THREE.Group();g.add(body);body.scale.setScalar(u.sc);u.body=body;u.parts=[];u.glb=null;u.frontier=null;u.rig=null;u.crest=null;u.bones=null;
   const Pt=(w,h,d,m,x,y,z,par,head)=>{const q=new THREE.Mesh(BOX,typeof m==='number'?mat(m):m);q.scale.set(w,h,d);q.position.set(x,y,z);q.castShadow=true;par.add(q);q.userData={u,head};hitMeshes.push(q);u.parts.push(q);return q};
   const head=new THREE.Group();u.head=head;
   if(u.kind==='marine'){const ol=0x55643a,dk=0x3a4428;
@@ -926,7 +927,7 @@ function makeModel(u){const g=new THREE.Group(),body=new THREE.Group();g.add(bod
   const arms=new THREE.Group();arms.position.set(0,u.kind==='squeak'?1.2:1.42,0);body.add(arms);u.arms=arms;const sk=u.team==='m'?0x55643a:0x8a5fc0;
   Pt(.13,.13,.5,sk,-.24,-.05,.22,arms);Pt(.13,.13,.5,sk,.24,-.05,.22,arms);const gm=gunModel(u.w,.9);gm.rotation.y=Math.PI;gm.position.set(0,0,.35);gm.userData.isGun=true;arms.add(gm);u.gunDressed=false;
   const tag=new THREE.Sprite(new THREE.SpriteMaterial({map:tagTex(u.name,u.team==='m'?'#9ff0b0':'#d9a8ff'),transparent:true,depthWrite:false}));tag.scale.set(2,.5,1);tag.position.y=2.5*u.sc+.1;g.add(tag);u.tag=tag;
-  scene.add(g);if(GLB[u.kind])attachGLB(u);dressGun(u);return g}
+  scene.add(g);if(u.kind==='marine')PF25.enlist(u);else if(GLB[u.kind])attachGLB(u);dressGun(u);return g}
 
 
 /* ===== v9: real-texture walls (triplanar, world-scale) — Quaternius Downtown City textures, CC0 ===== */
@@ -978,7 +979,7 @@ function ringTown(){if(MAPID!=='acres'||townG||BLDF.some(k=>!BLDG[k]))return;tow
     m.scale.setScalar(s);m.rotation.y=Math.atan2(-x,-z);m.position.set(x,H(x,z)-.2,z);townG.add(m)}add(townG)}
 
 /* ===== real 3D models (Tripo GLB) — box parts stay as invisible hitboxes ===== */
-const GLB={},GLBF={marine:'trooper',warlord:'warlord',squeak:'squeaker'},GLBH={marine:1.95,warlord:2.05,squeak:1.8};
+const GLB={},GLBF={warlord:'warlord',squeak:'squeaker'},GLBH={marine:1.95,warlord:2.05,squeak:1.8};
 function shrinkTex(t,max){if(!t||!t.image||!t.image.width||t.image.width<=max)return;const c=document.createElement('canvas'),k=max/Math.max(t.image.width,t.image.height);
   c.width=Math.round(t.image.width*k);c.height=Math.round(t.image.height*k);c.getContext('2d').drawImage(t.image,0,0,c.width,c.height);t.image=c;t.needsUpdate=true}
 function loadGLBs(){if(!THREE.GLTFLoader||!THREE.SkeletonUtils)return;const L=new THREE.GLTFLoader();
@@ -998,14 +999,14 @@ function attachGLB(u){const G=GLB[u.kind];if(!G||!u.body)return;const m=THREE.Sk
     aimBone(B,'LeftArm','LeftForeArm',new V3(.35,-.55,.75));aimBone(B,'LeftForeArm','LeftHand',new V3(-.45,-.05,1));
     const ax=new V3(1,0,0);u.rig={};for(const n of['LeftUpLeg','RightUpLeg','LeftLeg','RightLeg','Spine2','Head','Hips']){const b=B[n];if(!b)continue;
       const pq=b.parent.getWorldQuaternion(new THREE.Quaternion());u.rig[n]={b,rest:b.quaternion.clone(),ax:ax.clone().applyQuaternion(pq.invert()),rs:b.scale.clone()}}}
-  const s=GLBH[u.kind]/G.h;m.scale.setScalar(s);m.position.y=-G.y0*s;u.glbY=m.position.y;u.body.add(m);u.glb=m;u.bones=B;
+  const s=GLBH[u.kind]/G.h;m.scale.setScalar(s);m.position.y=-G.y0*s;u.glbY=m.position.y;u.body.add(m);u.glb=m;u.bones=B;PF25.alien(u);
   for(const q of u.parts)q.visible=false}
 function rot(r,a,extra){if(!r)return;r.b.quaternion.setFromAxisAngle(r.ax,a);r.b.quaternion.multiply(r.rest)}
-function glbPose(u){const m=u.glb,R=u.rig,sw=u.legL?u.legL.rotation.x:0,amp=Math.abs(sw);
+function glbPose(u,dt=1/60){if(u.frontier){PF25.pose(u,dt,P);return}const m=u.glb,R=u.rig,sw=u.legL?u.legL.rotation.x:0,amp=Math.abs(sw);
   if(R){rot(R.LeftUpLeg,sw);rot(R.RightUpLeg,-sw);rot(R.LeftLeg,Math.max(0,sw)*1.4+amp*.25);rot(R.RightLeg,Math.max(0,-sw)*1.4+amp*.25);
     const aim=u.arms?clamp(u.arms.rotation.x,-.9,.6):0;rot(R.Spine2,aim*.7);
     m.position.y=u.glbY+Math.abs(Math.sin((u.t||0)*10))*.06*Math.min(1,amp*3);
-    if(R.Head){const hv=u.head&&u.head.visible,hs=hv?u.head.scale.x:.001;R.Head.b.scale.set(R.Head.rs.x*hs,R.Head.rs.y*hs,R.Head.rs.z*hs);rot(R.Head,0)}}
+    if(R.Head){const hv=u.head&&u.head.visible,hs=hv?u.head.scale.x:.001;R.Head.b.scale.set(R.Head.rs.x*hs,R.Head.rs.y*hs,R.Head.rs.z*hs);rot(R.Head,0)}PF25.creaturePose(u,P)}
   else{/* squeaker: no skeleton — waddle and bounce */const t=u.t||0,k=Math.min(1,amp*2.5);m.rotation.z=Math.sin(t*14)*.18*k;m.position.y=u.glbY+Math.abs(Math.sin(t*14))*.18*k;
     const sq=1+Math.sin(t*28)*.05*k;m.scale.y=m.scale.x*sq;m.visible=!u.head||u.head.visible||!u.alive?true:true}}
 function newUnit(team,kind,name,isPlayer){const K=KIND[kind],u={team,kind,name,isPlayer,sc:K.sc,maxHp:K.hp,maxSh:K.sh,spd:K.spd,x:0,y:0,z:0,vy:0,yaw:0,face:0,hp:K.hp,sh:K.sh,alive:false,resp:0,prot:0,kills:0,deaths:0,
@@ -1137,18 +1138,12 @@ const LROWS=[['pri','PRIMARY'],['sec','SECONDARY'],['gren','GRENADE'],['abil','A
 let LO={pri:0,sec:0,gren:0,abil:0,perk:0,col:0,helm:0};try{Object.assign(LO,JSON.parse(localStorage.getItem('pf-lo')||'{}'))}catch(e){}
 const lo=k=>LOPT[k][LO[k]%LOPT[k].length];const LK=k=>lo(k)[0];
 let lockGrace=0,loadOpen=false,loadMode='start',loFoc=0;
-function marineModel(col,helm){const g=new THREE.Group(),c=mat(col),dk=mat(0x2a2f24),A=(w,h,d,m,x,y,z)=>{const q=new THREE.Mesh(BOX,m);q.scale.set(w,h,d);q.position.set(x,y,z);g.add(q);return q};
-  A(.22,.86,.26,dk,-.15,.42,0);A(.22,.86,.26,dk,.15,.42,0);A(.56,.68,.34,c,0,1.2,0);A(.5,.4,.12,dk,0,1.25,.18);A(.4,.5,.2,dk,0,1.2,-.24);
-  const sh=helm===2?.3:.2;A(sh,sh,.4,c,-.38,1.47,0);A(sh,sh,.4,c,.38,1.47,0);A(.13,.5,.13,c,-.4,1.05,.05);A(.13,.5,.13,c,.4,1.05,.05);
-  if(helm===0){A(.38,.36,.38,c,0,1.74,0);A(.36,.12,.04,glow(0xffb25a),0,1.75,.2)}
-  else if(helm===1){A(.38,.38,.4,c,0,1.75,0);A(.06,.16,.42,dk,0,1.98,0);A(.24,.1,.04,glow(0x5fd3ff),0,1.76,.21)}
-  else{A(.46,.42,.46,c,0,1.76,0);A(.32,.1,.12,dk,0,1.6,.2);A(.3,.08,.04,glow(0xff5a5a),0,1.8,.24)}
-  const gn=gunModel(LK('pri'),.9);gn.rotation.y=Math.PI;gn.position.set(.22,1.25,.35);g.add(gn);return g}
 const pvR=new THREE.WebGLRenderer({canvas:$('pv'),antialias:true,alpha:true});pvR.outputEncoding=THREE.sRGBEncoding;pvR.setPixelRatio(Math.min(devicePixelRatio||1,2));pvR.setSize(260,340,false);
 const pvS=new THREE.Scene();pvS.add(new THREE.HemisphereLight(0xd9c8ff,0x5a3420,.9));const pvL=new THREE.DirectionalLight(0xffd2a8,1.4);pvL.position.set(2,3,3);pvS.add(pvL);
-const pvC=new THREE.PerspectiveCamera(32,260/340,.1,50);pvC.position.set(0,1.3,5.2);pvC.lookAt(0,1.05,0);let pvM=null;
+const pvRim=new THREE.DirectionalLight(0x9ce5ff,1.9);pvRim.position.set(-3,2,-3);pvS.add(pvRim);
+const pvC=new THREE.PerspectiveCamera(32,260/340,.1,50);pvC.position.set(0,1.24,3.95);pvC.lookAt(0,1.01,0);let pvM=null;
 const pvBase=new THREE.Mesh(new THREE.CylinderGeometry(.8,.9,.08,24),mat(0x3a3f4a));pvBase.position.y=-.04;pvS.add(pvBase);
-function refreshPreview(){if(pvM)pvS.remove(pvM);pvM=marineModel(lo('col')[1],LO.helm%3);pvS.add(pvM)}
+function refreshPreview(){if(pvM)pvS.remove(pvM);pvM=PF25.preview(lo('col')[1],LO.helm%3);pvS.add(pvM)}
 function renderLoad(){const esc=x=>String(x).replace(/[&<>"']/g,ch=>'&#'+ch.charCodeAt(0)+';');
   $('lrows').innerHTML=LROWS.map(([k,lab],i)=>{const o=lo(k);const val=k==='col'?`<span class="sw" style="background:#${o[1].toString(16).padStart(6,'0')}"></span>${esc(o[0])}<small>Armor paint</small>`:`${esc(o[1]||o[0])}<small>${esc(o[2]||o[1]||'')}</small>`;
     return`<div class="lrow ${i===loFoc?'foc':''}" data-i="${i}"><span>${lab}</span><button data-d="-1" aria-label="Previous ${lab}">◀</button><div class="v">${k==='helm'?esc(o[0])+'<small>'+esc(o[1])+'</small>':val}</div><button data-d="1" aria-label="Next ${lab}">▶</button></div>`}).join('');
@@ -1418,12 +1413,12 @@ function checkEnd(a){if(state!=='play')return;if(MODE==='br'){if(units.filter(u=
 /* ================= player weapons ================= */
 let inv=[],ci=0,grenades=2,fireCd=0,relT=0,kick=0,burstLeft=0,burstT=0,meleeT=0,mouseDown=false,moving=false;
 const item=k=>({k,mag:WP[k].mag||0,res:WP[k].res||0,heat:0,over:false});
-const vm=new THREE.Group();vm.visible=false;camera.add(vm);const vmL=new THREE.PointLight(0xffd080,0,8);vm.add(vmL);let vmModel=null;
+const vm=new THREE.Group();vm.visible=false;camera.add(vm);const vmL=new THREE.PointLight(0xffd080,0,8);vm.add(vmL);let vmModel=null,handRig=null;
 function vmDress(g,k){const gk=GUNMAP[k];if(!gk||!GUNG[gk])return;g.updateMatrixWorld(true);const bb=new THREE.Box3().setFromObject(g),c=bb.getCenter(new V3()),L=bb.max.z-bb.min.z;if(!(L>0))return;
   g.traverse(o=>{if(o.isMesh)o.visible=false});const G=GUNG[gk],gb=G.userData.bb,sci=GUNF[gk].startsWith('props/'),len=gb.max.x-gb.min.x,sc=L*1.25/len,m=G.clone();
   m.rotation.y=sci?-Math.PI/2:Math.PI/2;m.scale.setScalar(sc);const cx=(gb.min.x+gb.max.x)/2,cy=(gb.min.y+gb.max.y)/2;m.position.set(c.x,c.y-cy*sc,sci?c.z-cx*sc:c.z+cx*sc);
   m.traverse(o=>{if(o.isMesh){o.castShadow=false;o.material=o.material.clone();o.material.envMapIntensity=1.2;if(o.material.roughness!==undefined)o.material.roughness=Math.max(.28,o.material.roughness*.8)}});g.add(m);g.userData.dressed=true}
-function buildVM(){if(vmModel)vm.remove(vmModel);vmModel=gunModel(inv[ci].k,.36);vmDress(vmModel,inv[ci].k);const hand=new THREE.Mesh(BOX,mat(0x55643a));hand.scale.set(.05,.05,.07);hand.position.set(0,-.05,-.12);vmModel.add(hand);vm.add(vmModel)}
+function buildVM(){if(vmModel)vm.remove(vmModel);vmModel=gunModel(inv[ci].k,.36);vmDress(vmModel,inv[ci].k);handRig=PF25.view(vm,lo('col')[1],LO.helm%3,['pistol','blade','hammer'].includes(inv[ci].k));vm.add(vmModel)}
 const cur=()=>inv[ci],cw=()=>WP[inv[ci].k];
 function swapW(){if(inv.length<2||P.veh)return;ci=1-ci;relT=0;burstLeft=0;fireCd=.25;P.zoom=false;buildVM();S.swap()}
 function reload(){if(P.veh)return;const it=cur(),w=cw();if(w.heat||relT>0||it.mag>=w.mag||it.res<=0)return;relT=w.rel;S.reload()}
@@ -2023,13 +2018,20 @@ function zipNear(dt){zipTipT-=dt;if(!P.alive||P.zip||P.veh||!ZIPS.length||zipTip
 
 /* ================= KILLCAM + VICTORY DANCE ================= */
 let YOU=null,VD=null,KC=null,kcAcc=0;const KCB=[];
-function getYou(){if(YOU&&YOU.g)return YOU;YOU={team:'m',kind:'marine',sc:1,name:'You',w:'ar',isPlayer:false};YOU.g=makeModel(YOU);for(const q of YOU.parts){const i=hitMeshes.indexOf(q);if(i>=0)hitMeshes.splice(i,1)}if(YOU.tag)YOU.tag.visible=false;YOU.g.visible=false;return YOU}
+function getYou(){
+  const suitStyle=LO.helm%3,suitColor=lo('col')[1];
+  if(YOU&&YOU.g){if(YOU.suitStyle===suitStyle&&YOU.suitColor===suitColor)return YOU;scene.remove(YOU.g)}
+  YOU={suitStyle,suitColor,onGround:true,t:0,team:'m',kind:'marine',sc:1,name:'You',w:'ar',isPlayer:false};YOU.g=makeModel(YOU);for(const q of YOU.parts){const i=hitMeshes.indexOf(q);if(i>=0)hitMeshes.splice(i,1)}if(YOU.tag)YOU.tag.visible=false;YOU.g.visible=false;return YOU}
 function kcRec(dt){kcAcc+=dt;if(kcAcc<.05)return;kcAcc=0;KCB.push({t:time,p:[P.x,P.y,P.z,P.yaw,P.alive],u:units.filter(u=>!u.isPlayer&&u.g).map(u=>[u,u.x,u.y,u.z,u.face])});while(KCB.length&&KCB[0].t<time-4.5)KCB.shift()}
 function kcStart(a){if(KCB.length<8||state!=='play')return;KC={a,t0:time,from:time-3,frames:KCB.slice()};$('kcName').textContent=a.name||'?';$('kc').style.display='block';getYou()}
 function kcUpdate(){if(!KC)return;if(P.alive||state!=='play'){kcEnd();return}const el=time-KC.t0;if(el>3.3){kcEnd();return}const pt=KC.from+el;let f=KC.frames[0];for(const q of KC.frames){if(q.t<=pt)f=q;else break}
   for(const [u,x,y,z,fc] of f.u){if(!u.g||u.ride)continue;u.g.position.set(x,y,z);u.g.rotation.y=fc}
   let Y=getYou();if(MODE==='ball'&&teamIsHero(P.team)&&getYouH()){Y.g.visible=false;const H=YOUH;H.root.visible=!!f.p[4];H.root.position.set(f.p[0],f.p[1],f.p[2]);H.root.rotation.y=f.p[3]+Math.PI;const i=KC.frames.indexOf(f),pf=KC.frames[Math.max(0,i-1)],mv=Math.hypot(f.p[0]-pf.p[0],f.p[2]-pf.p[2])>.12;const w=mv?'Sprint_Loop':'Idle_Loop';if(H.curName!==w){hplay(H,w,{loop:1});H.curName=w}H.mixer.update(1/60);heroHammer(H)}
-  else{Y.g.visible=!!f.p[4];Y.g.position.set(f.p[0],f.p[1],f.p[2]);Y.g.rotation.y=f.p[3]+Math.PI}
+  else{Y.g.visible=!!f.p[4];Y.g.position.set(f.p[0],f.p[1],f.p[2]);Y.g.rotation.y=f.p[3]+Math.PI;
+    if(Y.frontier){Y.arms.visible=true;Y.body.rotation.z=0;Y.t=el;
+      const prev=KC.frames[Math.max(0,KC.frames.indexOf(f)-1)];
+      Y.legL.rotation.x=Math.hypot(f.p[0]-prev.p[0],f.p[2]-prev.p[2])>.12?.55*Math.sin(el*11):0;
+      PF25.pose(Y,1/60,null)}}
   const ke=f.u.find(e=>e[0]===KC.a);if(!ke)return;const kx=ke[1],ky=ke[2],kz=ke[3];let dx=f.p[0]-kx,dz=f.p[2]-kz;const d=Math.hypot(dx,dz)||1;dx/=d;dz/=d;
   camera.position.set(kx-dx*2.6+dz*.9,ky+2.4,kz-dz*2.6-dx*.9);camera.lookAt(f.p[0],f.p[1]+1.1,f.p[2]);camera.fov=58;camera.updateProjectionMatrix();vm.visible=false}
 function kcEnd(){if(!KC)return;KC=null;if(YOUH&&!VD)YOUH.root.visible=false;$('kc').style.display='none';if(YOU&&YOU.g&&!VD)YOU.g.visible=false}
@@ -2039,6 +2041,7 @@ function vdStop(){if(YOUH)YOUH.root.visible=false;VD=null;$('ovEnd').classList.r
 function vdUpdate(dt){if(state!=='end'){vdStop();return}if(VD.hero){heroVDUpdate(dt);return}const Y=getYou();VD.t+=dt;const t=VD.t,a=VD.ang+t*.35,beat=t*Math.PI*2*1.8,b=Math.sin(beat),bb=Math.abs(b),mv=Math.floor(t/2.6)%3;
   camera.position.set(VD.x+Math.sin(a)*4.6,VD.y+1.5,VD.z+Math.cos(a)*4.6);camera.lookAt(VD.x,VD.y+.45,VD.z);camera.fov=55;camera.updateProjectionMatrix();vm.visible=false;sky.position.copy(camera.position);SKYU.uTime.value=time;
   Y.g.rotation.y=a+(mv===2?t*6:0);Y.g.position.set(VD.x+(mv===1?Math.sin(beat*.5)*.14:0),VD.y+bb*.14,VD.z);if(Y.body)Y.body.rotation.z=Math.sin(beat*.5)*.1;Y.g.updateMatrixWorld(true);
+  if(Y.frontier)PF25.celebrate(Y,b,bb,mv);
   const R=Y.rig,B=Y.bones;if(R){rot(R.LeftLeg,bb*.5);rot(R.RightLeg,bb*.5);rot(R.LeftUpLeg,-bb*.25);rot(R.RightUpLeg,-bb*.25);rot(R.Head,b*.18)}
   if(B&&B.RightArm&&B.LeftArm){const q=Y.g.getWorldQuaternion(new THREE.Quaternion()),W=(x,y,z)=>new V3(x,y,z).applyQuaternion(q);
     if(mv===0){const u=.75+b*.25;aimBone(B,'RightArm','RightForeArm',W(-.45,u,.15));aimBone(B,'RightForeArm','RightHand',W(-.1,1,.05));aimBone(B,'LeftArm','LeftForeArm',W(.45,u,.15));aimBone(B,'LeftForeArm','LeftHand',W(.1,1,.05))}
@@ -2087,7 +2090,7 @@ function update(dt){time+=dt;
   if((mouseDown||pad.rt)&&!P.veh&&cw().spin)spinT+=dt;else spinT=0;if(P.veh){if((mouseDown||pad.rt)&&P.alive)vehFire(P.veh)}else if((mouseDown||pad.rt)&&cw().auto)playerFire();
   findPad();
   // bots, ships, projectiles
-  for(const u of units){if(u.isPlayer)continue;if(u.alive&&u.drop){brDropUnit(u,dt);continue}if(!u.alive){if(u.glb)glbPose(u);if(u.hero&&u.hero.root.visible)heroDead(u,dt);u.resp-=dt;if(u.resp<=0)spawn(u);continue}u.prot=Math.max(0,u.prot-dt);if(u.nd){u.ndT-=dt;if(u.ndT<=0)clearNeedles(u)}if(time-u.lastHit>4)u.sh=Math.min(u.maxSh,u.sh+35*dt);if(time-u.lastHit>6)u.hp=Math.min(u.maxHp,u.hp+12*dt);botUpdate(u,dt);if(u.glb)glbPose(u)}
+  for(const u of units){if(u.isPlayer)continue;if(u.alive&&u.drop){brDropUnit(u,dt);continue}if(!u.alive){if(u.glb)glbPose(u,dt);if(u.hero&&u.hero.root.visible)heroDead(u,dt);u.resp-=dt;if(u.resp<=0)spawn(u);continue}u.prot=Math.max(0,u.prot-dt);if(u.nd){u.ndT-=dt;if(u.ndT<=0)clearNeedles(u)}if(time-u.lastHit>4)u.sh=Math.min(u.maxSh,u.sh+35*dt);if(time-u.lastHit>6)u.hp=Math.min(u.maxHp,u.hp+12*dt);botUpdate(u,dt);if(u.glb)glbPose(u,dt)}
   for(const s of ships)shipUpdate(s,dt);for(const v of vehicles)vehVisual(v,dt);jetUpdate(dt);uavT=Math.max(0,uavT-dt);
   updateProjs(dt);tagUpdate(dt);lpUpdate(dt);turUpdate(dt);dropUpdate(dt);if(BALL)ballUpdate(dt);ringsUpdate(dt);zipNear(dt);kcRec(dt);if(MIS)misUpdate(dt);if(state!=='play')return;
   // camera
@@ -2097,6 +2100,7 @@ function update(dt){time+=dt;
   else{camera.position.y+=(P.y+5-camera.position.y)*dt*2;const a=P.attacker;if(a){if(a.pos)camera.lookAt(a.pos);else camera.lookAt(a.x,a.y+1.2,a.z)}}
   const w=cw(),rel=relT>0?Math.sin((1-relT/w.rel)*Math.PI):0,mel=meleeT>0?Math.sin(meleeT/.55*Math.PI):0;vm.visible=P.alive&&!P.veh&&!(P.zoom&&(cur().k==='sniper'));
   bladeT=Math.max(0,bladeT-dt);const bs=bladeT>0?Math.sin(bladeT/.4*Math.PI):0;vm.position.set(P.zoom?0:.15-mel*.08-bs*.1,(P.zoom?-.09:-.15)-rel*.1+(moving?Math.abs(Math.sin(time*11))*.01:0),-.3+kick*.05-mel*.12);vm.rotation.set(kick*.1-rel*.6-bs*.4,mel*.6+bs*1.1,bs*.6);
+  if(vm.visible)PF25.animate(handRig,vm,dt,time,P,moving,rel,kick);
   kcUpdate();if(MODE==='br')brPost(dt);
   sun.position.set(P.x+SUNOFF.x,SUNOFF.y,P.z+SUNOFF.z);sun.target.position.set(P.x,0,P.z);sky.position.copy(camera.position);SKYU.uTime.value=time;skyG.position.copy(camera.position);
   // hud
@@ -2128,7 +2132,7 @@ postQ();
 let last=performance.now();
 function loop(now){PF24.adapt(renderer,opt.q,now-last,state==='play');const dt=Math.min(.05,(now-last)/1000);last=now;pollPad();touchFrame(dt);update(dt);if(CINE)cineUpdate(dt);{const se=$('sub');if(se._t>0){se._t-=dt;if(se._t<=0)se.style.opacity=0}}
   if(state==='menu'){vm.visible=false;const a=time*.05;camera.position.set(Math.cos(a)*50,20,Math.sin(a)*50);camera.lookAt(0,4,0);sky.position.copy(camera.position);SKYU.uTime.value=time;skyG.position.copy(camera.position);sun.position.set(SUNOFF.x,SUNOFF.y,SUNOFF.z);sun.target.position.set(0,0,0)}
-  if(VD)vdUpdate(dt);try{draw(dt)}catch(err){__errs.push('draw: '+(err&&err.message||err));showErr();if(window.heroFallback&&!heroSafe)heroFallback('draw')}if(loadOpen&&pvM){pvM.rotation.y+=dt*.8;pvR.render(pvS,pvC)}requestAnimationFrame(loop)}
+  if(VD)vdUpdate(dt);try{draw(dt)}catch(err){__errs.push('draw: '+(err&&err.message||err));showErr();if(window.heroFallback&&!heroSafe)heroFallback('draw')}if(loadOpen&&pvM){pvM.rotation.y+=dt*.38;pvR.render(pvS,pvC)}requestAnimationFrame(loop)}
 requestAnimationFrame(loop);
 loadGLBs();loadProps();loadBlds();setTimeout(loadHeroes,1500);
 window.__pf={TOUCH,VP,touchFrame,camera,chest,buildVM,get inv(){return inv},get ci(){return ci},cineUpdate:d=>CINE&&cineUpdate(d),get MIS(){return MIS},get CINE(){return CINE},cineEnd,storyDone,get STORY_NEXT(){return STORY_NEXT},endMatch,vehFire,TURS,turPlace,tryDive,tryCharge,melee,get LPADS(){return LPADS},mechDrop,mechStomp,get vehicles(){return vehicles},get ready(){return ready},useStreak,enterVeh,knock,pulse,ballLineup,get arcP(){return arcP},ballThrow,passVel,playerPassVel,teamIsHero,get HERO(){return HERO},get YOUH(){return YOUH},heroVD,dmgBy:(u,d,a)=>damage(u,d,a,false),get BALL(){return BALL},ballScore,dash,trySlam,slamImpact,zipTry,get ZIPS(){return ZIPS},vdStart,get VD(){return VD},get KC(){return KC},getYou,melee,get score(){return score},get MIS(){return MIS},H,dmgU:(u,d)=>damage(u,d,P,false),get timeLeft(){return timeLeft},set timeLeft(v){timeLeft=v},misStart,startMatch,endMatch,get BR(){return BR},get STORM(){return STORM},get MODE(){return MODE},keysObj:keys,get PROPS_NOW(){return PROPS_NOW},get boxesL(){return boxes},get composer(){return composer},get bloomP(){return bloomP},opt,setInv:k=>{inv=[item(k)];ci=0;relT=0;fireCd=0;buildVM()},MB,get MODE(){return MODE},get skull(){return skull},get skullMod(){return skullMod},tags,konFeed,toMenu,arcShot,LADDER,get bigHead(){return bigHead},MANQ,hitManq,useBox,nearBox,get nukeT(){return nukeT},dns,detonate,get PADS2(){return PADS},buildMap,MAPS,get MAPID(){return MAPID},ramps2:()=>ramps,openLoad,deploy,loChange,loMove,get LO(){return LO},get loadOpen(){return loadOpen},useAbility,stickNeedle,vehicles,built,ramps,buildPiece,useStreak,useAction,enterVeh,exitVeh,get ready(){return ready},jets,units,ships,PADS,update,startMatch,keys,pad,get P(){return P},get state(){return state},set state(v){state=v},playerFire,pickup,playerNade,shipSpawn,damage,
