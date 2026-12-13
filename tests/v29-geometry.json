@@ -1,0 +1,62 @@
+{
+  "mesa": {
+    "triangles": 1852,
+    "hash": "73f75fa3934f60e3bdd8"
+  },
+  "city": {
+    "triangles": 5758,
+    "hash": "6f657d6909799e0e9bc7"
+  },
+  "frost": {
+    "triangles": 1088,
+    "hash": "fd1d1eb4492ec9a0264c"
+  },
+  "jungle": {
+    "triangles": 3098,
+    "hash": "48a66afb1af08c67a728"
+  },
+  "acres": {
+    "triangles": 2106,
+    "hash": "f5bb033d1e08a5e20e00"
+  },
+  "gorge": {
+    "triangles": 1150,
+    "hash": "74613a207c717547ca44"
+  },
+  "docks": {
+    "triangles": 5712,
+    "hash": "4da416b63d13d1955068"
+  },
+  "neon": {
+    "triangles": 4824,
+    "hash": "47732f203fec9e2cd197"
+  },
+  "ironworks": {
+    "triangles": 2472,
+    "hash": "41d55b45a707a708562f"
+  },
+  "outpost": {
+    "triangles": 558,
+    "hash": "c899e6e9405ccbcb3d64"
+  },
+  "relic": {
+    "triangles": 898,
+    "hash": "c023bd8a30b8c636b44f"
+  },
+  "tidal": {
+    "triangles": 1408,
+    "hash": "4dd8c04f4858d36b9350"
+  },
+  "dropzone": {
+    "triangles": 1710,
+    "hash": "e7f86e97cd70a18f1cca"
+  },
+  "court": {
+    "triangles": 1512,
+    "hash": "090019bf7fe4cf98de18"
+  },
+  "prism": {
+    "triangles": 6264,
+    "hash": "56eaeeebe7f9cdde1ba0"
+  }
+}

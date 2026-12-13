@@ -1,0 +1,12 @@
+/* Private beta status stays inside existing scrollable panels. */
+.pf-beta-status{font:12px/1.5 var(--pf-ui);color:#c7d6e1;overflow-wrap:anywhere;margin:8px 0}
+#pfOfflineStatus{border-left:2px solid #88edcf;padding-left:8px}
+#frontierResetConfirm{position:fixed;inset:0;z-index:100;margin:0;border:0;border-radius:0;background:#040b15ed;padding:max(16px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(16px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));display:grid;place-items:center;overflow:auto}
+.pf-reset-card{width:min(640px,100%);max-height:100%;overflow:auto;border:2px solid #ffcb70;background:#252318;padding:16px;border-radius:8px}
+.pf-reset-card button{min-height:44px;white-space:normal;overflow-wrap:anywhere;max-width:100%}
+/* The 568px landscape loadout previously kept a 150px empty preview column
+   after hiding the preview. Give the equipment rows the entire width. */
+@media(max-width:620px){body .load .lgrid{grid-template-columns:minmax(0,1fr)}}
+/* System UI/long labels must wrap inside the equipment value column. */
+body .lrow .v{overflow-wrap:anywhere}
+@media(max-width:380px){body .lrow{grid-template-columns:60px 44px minmax(0,1fr) 44px;gap:4px;padding:4px}#ovPause .card,#ovEnd .card{padding:14px}}

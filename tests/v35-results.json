@@ -1,0 +1,130 @@
+{
+  "build": "35.0.0-beta.3",
+  "started": "2026-12-13T13:03:22.909Z",
+  "finished": "2026-12-13T13:07:01.578Z",
+  "environment": "Node; mocked DOM/WebGL. v32 temporary IPv4 loopback HTTP/SSE with two Node clients. No browser/human/device test.",
+  "passed": 15,
+  "total": 15,
+  "results": [
+    {
+      "command": "node tests/core-rush.cjs",
+      "exit": 0,
+      "signal": null,
+      "elapsedMs": 30800,
+      "stdout": "Pass: 3 team sizes, drone waves, 3 protected lanes, victory, timeout and 15 legacy modes.\n",
+      "stderr": ""
+    },
+    {
+      "command": "node tests/core-rush.cjs '?touch=1'",
+      "exit": 0,
+      "signal": null,
+      "elapsedMs": 30904,
+      "stdout": "Pass: 3 team sizes, drone waves, 3 protected lanes, victory, timeout and 15 legacy modes.\n",
+      "stderr": ""
+    },
+    {
+      "command": "node tests/v29.cjs",
+      "exit": 0,
+      "signal": null,
+      "elapsedMs": 82288,
+      "stdout": "Pass: v29 geometry snapshots for 15 environments; 132 closed, outward manifold shards; 297 exposed mineral ribbons (5940 exterior rays); 2 added draws/map, max 6264 triangles; v28-equivalent collisions, physics, simulation and camera; Rush visual states/shader/cleanup; locomotion, ADS and hero transitions; offline cache install/navigation.\n",
+      "stderr": ""
+    },
+    {
+      "command": "node tests/v30.cjs",
+      "exit": 0,
+      "signal": null,
+      "elapsedMs": 62442,
+      "stdout": "Pass: v30 DOM selection for all 17 options and 13 maps; story saves/gates; keyboard, Xbox poll path and map swipe; loadout back; pause/resume; all-mode restart/return; held-input reset; relative assets and offline cache install/navigation. Layout/WebGL not browser-verified.\n",
+      "stderr": ""
+    },
+    {
+      "command": "node tests/v30.cjs '?touch=1'",
+      "exit": 0,
+      "signal": null,
+      "elapsedMs": 68347,
+      "stdout": "Pass: v30 DOM selection for all 17 options and 13 maps; story saves/gates; keyboard, Xbox poll path and map swipe; loadout back; pause/resume; all-mode restart/return; held-input reset; touch pause/resume; relative assets and offline cache install/navigation. Layout/WebGL not browser-verified.\n",
+      "stderr": ""
+    },
+    {
+      "command": "node tests/v30-layout.cjs",
+      "exit": 0,
+      "signal": null,
+      "elapsedMs": 2593,
+      "stdout": "Pass: static CSS touch geometry at 568x320, 640x360, 800x450, 1024x576, 1280x720 (0/8px edge insets): all 11 action boxes separate and onscreen; reserved dialogue and full Sky Drop prompt bounds clear actions and aim. Text shaping/layout not browser-verified.\nPass: shipped v32 CSS; private room bar clears score/countdown and aim at eight portrait/landscape sizes, mouse/touch and 0/8px insets; touch radar/actions clear; bounded status text and fixed Leave target. Static geometry only, no browser.\nPass: v33 atlas/navigation/status separate from each other, aim, radar and touch actions at eight screen sizes, mouse/touch and 0/8px insets. Static bounds only; no browser.\nPass: v34 workshop/menu CSS shipped; 44px targets, narrow single-column recipes and explicitly hidden reset confirmation. Static rules only.\nPass: v35 equipment column at 12 narrow/short/tall sizes, 44px narrow equipment targets, fixed modal overlay and bounded scroll card. Static CSS only.\n",
+      "stderr": ""
+    },
+    {
+      "command": "node tests/v31.cjs",
+      "exit": 0,
+      "signal": null,
+      "elapsedMs": 37350,
+      "stdout": "Pass: v31 schema/recovery, read/write failures, future-version preservation, reload/duplicate ledger, restart/quit/short/invalid rejection, ranks, capped XP and shared-storage rounds.\nPass: full game reload restores XP, rank, unlocked paint, helmet, preferences and story; Rush smoke contract.\nPass: malformed profile/preferences/loadout/story/mission/sensitivity recover at full game startup.\nPass: v31 actual update clock/pause, Rush victory and duplicate completion, all 16 end paths, m1/s1 defense victory +150 XP and wins, saved Chapter 1/Chapter 2 access across reload, failed/early defense rejection, locked/unlocked cycling, preview/draw, restart and invalid finish rejection.\n",
+      "stderr": ""
+    },
+    {
+      "command": "node tests/v31.cjs '?touch=1'",
+      "exit": 0,
+      "signal": null,
+      "elapsedMs": 37019,
+      "stdout": "Pass: v31 schema/recovery, read/write failures, future-version preservation, reload/duplicate ledger, restart/quit/short/invalid rejection, ranks, capped XP and shared-storage rounds.\nPass: full game reload restores XP, rank, unlocked paint, helmet, preferences and story; Rush smoke contract.\nPass: malformed profile/preferences/loadout/story/mission/sensitivity recover at full game startup.\nPass: v31 actual update clock/pause, Rush victory and duplicate completion, all 16 end paths, m1/s1 defense victory +150 XP and wins, saved Chapter 1/Chapter 2 access across reload, failed/early defense rejection, locked/unlocked cycling, preview/draw, restart and invalid finish rejection.\n",
+      "stderr": ""
+    },
+    {
+      "command": "node tests/v32.cjs",
+      "exit": 0,
+      "signal": null,
+      "elapsedMs": 14013,
+      "stdout": "PASS v32: 38 local JS/inline scripts parse; v35 private beta manifest.\nPASS v32: real 127.0.0.1 HTTP/SSE, two independent full game clients; create/code join, two ready/host start, bidirectional movement/jump, identical same-tick health/ammo/score/death/respawn/end snapshots, reload, two-vote rematch reset, graceful/abrupt disconnect, replacement join, menu return, no XP/preferences changes; mocked DOM/WebGL, no browser.\nPASS v32: bounded/name/JSON/body/unknown-field validation, wrong origin, unauthorized session, room full, missing code, premature start, stale match input and forged combat state rejected; static path restrictions and loopback bind.\nPASS v32: server clock timeout/draw synchronized; 250ms stale controls stop, cover collision/ray obstruction, duplicate sequence/old-round rejection, host migration and rate limit.\n",
+      "stderr": ""
+    },
+    {
+      "command": "node tests/v33.cjs",
+      "exit": 0,
+      "signal": null,
+      "elapsedMs": 28441,
+      "stdout": "PASS v33: separate process reload retains complete atlas, Frontier selection, legacy map/story/mission saves and XP.\nPASS v33: 501s actual simulation without combat; timer/score/end guards; seven accessible discoveries + records; journal/waypoints; actual Ranger driving, Skyray flight, zipline and launch pad; completion continues roaming; keyboard/Xbox/touch atlas; recall/restart/menu/storm cleanup; Low quality; separate saves/no XP; malformed/future/unwritable atlas recovery; Rush smoke contract. Mocked DOM/WebGL; no browser.\n",
+      "stderr": ""
+    },
+    {
+      "command": "node tests/v33.cjs '?touch=1'",
+      "exit": 0,
+      "signal": null,
+      "elapsedMs": 31021,
+      "stdout": "PASS v33: separate process reload retains complete atlas, Frontier selection, legacy map/story/mission saves and XP.\nPASS v33: 501s actual simulation without combat; timer/score/end guards; seven accessible discoveries + records; journal/waypoints; actual Ranger driving, Skyray flight, zipline and launch pad; completion continues roaming; keyboard/Xbox/touch atlas; recall/restart/menu/storm cleanup; Low quality; separate saves/no XP; malformed/future/unwritable atlas recovery; Rush smoke contract. Mocked DOM/WebGL; no browser.\n",
+      "stderr": ""
+    },
+    {
+      "command": "node tests/v34.cjs",
+      "exit": 0,
+      "signal": null,
+      "elapsedMs": 66253,
+      "stdout": "PASS v34: fresh-process exact world, vehicle/seat, location, needs, pack, atlas, structures and progression roundtrip.\nPASS v34: legacy migration; peaceful freeze; 28 spatial resources and keyboard/Xbox/touch gathering; cooldowns; inventory and recipes; collidable shelter + recovery; beacon restoration/refill; survival cold/drain/slowdown/health/recovery; pause/pad UI; exact save roundtrip; failed Save + Reload/Return keeps paused session with primary/backup/both blocked, Resume + retry + fresh-process menu recovery; restart + BR/Rush cleanup; bounds/schema/corruption/future/backup/quota handling; two-step cancel/confirm reset isolation; Low quality/static smoke contract. Mocked DOM/WebGL; no browser.\n",
+      "stderr": ""
+    },
+    {
+      "command": "node tests/v34.cjs '?touch=1'",
+      "exit": 0,
+      "signal": null,
+      "elapsedMs": 62523,
+      "stdout": "PASS v34: fresh-process exact world, vehicle/seat, location, needs, pack, atlas, structures and progression roundtrip.\nPASS v34: legacy migration; peaceful freeze; 28 spatial resources and keyboard/Xbox/touch gathering; cooldowns; inventory and recipes; collidable shelter + recovery; beacon restoration/refill; survival cold/drain/slowdown/health/recovery; pause/pad UI; exact save roundtrip; failed Save + Reload/Return keeps paused session with primary/backup/both blocked, Resume + retry + fresh-process menu recovery; restart + BR/Rush cleanup; bounds/schema/corruption/future/backup/quota handling; two-step cancel/confirm reset isolation; Low quality/static smoke contract. Mocked DOM/WebGL; no browser.\n",
+      "stderr": ""
+    },
+    {
+      "command": "node tests/v35.cjs",
+      "exit": 0,
+      "signal": null,
+      "elapsedMs": 38642,
+      "stdout": "PASS v35 focus loss: visible Rush/Frontier blur pauses, keyboard/mouse/controller/touch holds clear, 40 held-controller ticks preserve position/timer/needs, repeat blur and focus stay paused, explicit resume clears mouse fire.\nPASS v35 story focus: all five chapters x blur/hidden, 400 actual frames each, frozen intro/subtitle/camera/mission/profile/saves, explicit button/Esc/Xbox Resume, natural completion, paused quit/restart cleanup and focused skip. DOM/WebGL mocked.\nPASS v35: v33 migration/v34 schema, newer primary+backup conflict preservation and redeploy, active lock retention, zero snapshot allocations in 100 HUD ticks, modal keyboard/Xbox cancel and containment, hidden preview frame suppression, loading failure fallback, generation exhaustion, exact Rush smoke contract. DOM/WebGL mocked.\nPASS v35 offline: 106 precached entries; all local art/glTF dependencies, subdirectory/query navigation, zero-network cached loads, API/cross-origin bypass, bounded cache, ready/missing/repair, failed atomic install retaining old cache, client readiness and version mismatch. Worker API mocked; no server/browser/network.\n",
+      "stderr": ""
+    },
+    {
+      "command": "node tests/v35.cjs '?touch=1'",
+      "exit": 0,
+      "signal": null,
+      "elapsedMs": 26738,
+      "stdout": "PASS v35 focus loss: visible Rush/Frontier blur pauses, keyboard/mouse/controller/touch holds clear, 40 held-controller ticks preserve position/timer/needs, repeat blur and focus stay paused, explicit resume clears mouse fire.\nPASS v35 story focus: all five chapters x blur/hidden, 400 actual frames each, frozen intro/subtitle/camera/mission/profile/saves, explicit button/Esc/Xbox Resume, natural completion, paused quit/restart cleanup and focused skip. DOM/WebGL mocked.\nPASS v35: v33 migration/v34 schema, newer primary+backup conflict preservation and redeploy, active lock retention, zero snapshot allocations in 100 HUD ticks, modal keyboard/Xbox cancel and containment, hidden preview frame suppression, loading failure fallback, generation exhaustion, exact Rush smoke contract. DOM/WebGL mocked.\nPASS v35 offline: 106 precached entries; all local art/glTF dependencies, subdirectory/query navigation, zero-network cached loads, API/cross-origin bypass, bounded cache, ready/missing/repair, failed atomic install retaining old cache, client readiness and version mismatch. Worker API mocked; no server/browser/network.\n",
+      "stderr": ""
+    }
+  ]
+}

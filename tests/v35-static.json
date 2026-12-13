@@ -1,0 +1,11 @@
+{
+  "build": "35.0.0-beta.3",
+  "timestamp": "2026-12-13T13:04:09.673Z",
+  "passed": true,
+  "parsedScripts": 39,
+  "inlineScripts": 4,
+  "relativeScriptLinkAssets": 29,
+  "uniqueHtmlIds": 207,
+  "manifestAndIcons": true,
+  "node": "v24.23.0"
+}

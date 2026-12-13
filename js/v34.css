@@ -1,0 +1,16 @@
+/* Keep all new controls in the existing scrollable menu and atlas. */
+#frontierMenu{display:none;text-align:left;margin:12px 0;padding:14px;border:1px solid #71ffce55;border-radius:10px;background:#081c2d}
+body.frontierSelected #frontierMenu{display:block}
+#frontierMenu h2{font:700 18px Arial;color:#71ffce;margin:0 0 8px}
+#frontierMenu p,#frontierWorkshop p{font:14px/1.5 Arial;color:#d9e8ed;overflow-wrap:anywhere}
+#frontierWorkshop{margin:14px 0;padding:12px;border:1px solid #71ffce55;border-radius:8px;background:#081c2d}
+#frontierWorkshop h2{font-size:18px}
+.frontier-recipes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#frontierWorkshop button,#frontierMenu button{font:700 13px/1.4 Arial;min-height:44px;white-space:normal;overflow-wrap:anywhere}
+#frontierWorkshop button[aria-pressed="true"],#frontierMenu button[aria-pressed="true"]{border-color:#71ffce;background:#174d4b}
+#frontierWorkshop button:disabled,#frontierMenu button:disabled{opacity:.5;cursor:default}
+#frontierSaveStatus,#frontierMenuStatus{padding:8px;border-left:3px solid #71ffce}
+#frontierResetConfirm{padding:12px;border:2px solid #ffcb70;background:#252318;border-radius:8px;margin:12px 0}
+#frontierResetConfirm[hidden]{display:none}
+#frontierResetConfirm button{margin:4px;min-height:44px}
+@media(max-width:620px){.frontier-recipes{grid-template-columns:1fr}.frontier-services>button{flex:1 1 140px;max-width:100%}}

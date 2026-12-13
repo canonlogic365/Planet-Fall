@@ -267,6 +267,7 @@ window.PF25=(()=>{
  let phase=0,pace=0,rush=0,landing=0,inAir=0;
  function animate(rig,vm,dt,time,P,moving,rel,kick){
    if(!rig)return;
+   if(window.PF29?.enabled){PF29.hands(rig,vm,dt,time,P,rel,kick);return}
    const fade=1-Math.exp(-dt*10),run=moving&&P.onGround&&!P.zoom;
    rush+=((run&&P.sprintT>0?1:0)-rush)*fade;
    pace+=((run?1:0)-pace)*fade;
@@ -322,8 +323,8 @@ window.PF25=(()=>{
   u.frontier={...front,elbows,far,farHead,stride:0,air:0,impact:0,prevGround:true,farMode:false};
   for(const q of u.parts)q.visible=false
  }
- function pose(u,dt,P){
-   const a=u.frontier,sw=u.legL.rotation.x;
+ function pose(u,dt,P,visual){
+   const a=u.frontier,sw=visual?visual.stride*(.35+.65*Math.abs(visual.forward)):u.legL.rotation.x;
    const d=P?Math.hypot(u.x-P.x,u.z-P.z):0;
    a.farMode=d>(a.farMode?29:34);
    const near=!a.farMode;
@@ -331,12 +332,12 @@ window.PF25=(()=>{
    a.head.visible=near&&u.head.visible;a.farHead.visible=!near&&u.head.visible;
    const h=near?a.head:a.farHead;
    h.scale.copy(u.head.scale);
-   if(!near)return;
    const f=1-Math.exp(-dt*17);
    a.stride+=(sw-a.stride)*f;
    a.air+=((u.onGround?0:1)-a.air)*f;
    if(!a.prevGround&&u.onGround)a.impact=1;
    a.prevGround=u.onGround;a.impact=Math.max(0,a.impact-dt*4);
+   if(!near)return;
    const s=a.stride,land=Math.sin(a.impact*pi),amp=Math.abs(s);
    a.g.position.y=amp*.042-.047*land;
    a.chest.rotation.y=s*.116;

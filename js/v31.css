@@ -1,0 +1,13 @@
+/* Local service record fits the existing scrolling menu and loadout. */
+.pf-profile{margin:16px 0 0;padding:14px;border:1px solid var(--line);background:#122631;color:#d9e8ee;text-align:left}
+.pf-profile h2{font-size:15px;letter-spacing:.08em;margin:0 0 6px;color:#92ecd4}
+.pf-profile p,#pfLoadProfile,#pfLoadUnlocks,#pfRoundXP{font-size:13px;line-height:1.55;overflow-wrap:anywhere}
+.pf-profile p{margin:7px 0}
+#pfXP{height:9px;background:#07131c;border:1px solid #597484;margin:10px 0}
+#pfXPFill{display:block;height:100%;background:#8ce7cd;width:0}
+#pfUnlocks,#pfLoadUnlocks{color:#d4c6ec}
+#pfProfileNotice{color:#ffd198}
+#pfRoundXP{padding:12px;border:1px solid #8ce7cd;background:#132f34;margin:12px 0;color:#c4ffed;text-align:left}
+#pfLoadProfile{color:#98ead2;margin:6px 0}
+#pfLoadUnlocks{margin:6px 0 12px}
+@media(max-height:600px){.pf-profile{padding:10px;margin-top:10px}.pf-profile p,#pfLoadProfile,#pfLoadUnlocks{font-size:12px}}

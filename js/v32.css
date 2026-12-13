@@ -1,0 +1,21 @@
+.pf-net{margin:18px 0;padding:16px;border:1px solid #699eaa;border-radius:10px;background:#0d2030;color:#e1f5ff}
+.pf-net h2{font-size:19px;margin:0 0 10px}.pf-net p{font-size:14px;line-height:1.5}
+.pf-net input{box-sizing:border-box;background:#061222;color:#ecf8ff;border:1px solid #7d9ead;border-radius:4px;padding:10px;max-width:100%;font:inherit;min-height:44px}
+.pf-net label{display:block;margin:10px 0}.pf-net button{min-height:44px;margin:5px;padding:8px 14px;font-size:14px}
+#pfNetCode{font-size:24px;letter-spacing:3px;color:#87ffda;user-select:all}
+#pfNetBar{position:fixed;z-index:40;box-sizing:border-box;top:calc(72px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);width:calc(100% - 24px - env(safe-area-inset-left) - env(safe-area-inset-right));max-width:380px;height:52px;padding:5px 8px;background:#081627ec;border:1px solid #72abbd;border-radius:6px;display:flex;gap:8px;align-items:center;font:600 12px Arial;color:#dcf5ff}
+#pfNetLive{min-width:0;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* Reserve separate score/countdown and room rows only during private play. */
+body.pf-net-active #score{top:calc(8px + env(safe-area-inset-top));width:264px;height:56px}
+body.pf-net-active #score>div{flex:1;min-width:0;padding:4px 8px}
+body.touch #pfNetBar{left:calc(176px + env(safe-area-inset-left));transform:none;width:calc(100% - 388px - env(safe-area-inset-left) - env(safe-area-inset-right))}
+#pfNetBar[hidden],.pf-net [hidden]{display:none!important}#pfNetLeave{flex:none;padding:8px;min-height:40px}
+body.pf-net-active #ovStart .pf-launch,body.pf-net-active #pfSettings,body.pf-net-active .pf-modes,body.pf-net-active #padNote,body.pf-net-active #pfNotice{display:none}
+body.pf-net-active #ovStart .pf-layout{display:block;max-width:700px;margin:auto}
+body.pf-net-active #abil,body.pf-net-active #streaks,body.pf-net-active #bld,body.pf-net-active #gren,body.pf-net-active #moves{display:none!important}
+body.pf-net-active #dead p:last-child{display:none}
+body.pf-net-active #tMel,body.pf-net-active #tNade,body.pf-net-active #tDash,body.pf-net-active #tSwap,body.pf-net-active #tStreak,body.pf-net-active #tUse{display:none!important}
+body.pf-net-active #ovPause .sub:first-of-type{font-size:0}
+body.pf-net-active #ovPause .sub:first-of-type::after{content:'Local controls paused. The server match and respawn clock keep running.';font-size:16px}
+@media(max-width:700px){#pfNetBar{font-size:10px}.pf-net{padding:10px}.pf-net button{margin:3px}}
+@media(max-width:520px){body.touch #pfNetBar{top:calc(174px + env(safe-area-inset-top));left:calc(12px + env(safe-area-inset-left));width:calc(100% - 24px - env(safe-area-inset-left) - env(safe-area-inset-right))}}
