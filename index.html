@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<title>Planetfall</title><link rel="manifest" href="manifest.json"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#0a0e1e"><meta name="apple-mobile-web-app-capable" content="yes">
+<title>Planetfall v24 | Neon Heights</title><link rel="manifest" href="manifest.json"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#0a0e1e"><meta name="apple-mobile-web-app-capable" content="yes">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Black+Ops+One&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -150,6 +150,7 @@ body.touch #streaks{top:calc(64px + env(safe-area-inset-top))!important;bottom:a
 body.touch #wpn{top:calc(8px + env(safe-area-inset-top))!important;right:calc(14px + env(safe-area-inset-right))!important;bottom:auto!important;left:auto!important;transform:scale(.55);transform-origin:top right}
 body.touch #tip{bottom:auto!important;top:38%!important}
 </style>
+<link rel="stylesheet" href="js/v23-selector.css">
 </head>
 <body>
 <canvas id="c" tabindex="0" aria-label="Planetfall game view"></canvas>
@@ -175,13 +176,13 @@ body.touch #tip{bottom:auto!important;top:38%!important}
     <div class="opt" style="flex-wrap:wrap"><span>Missions</span><div class="seg" id="oMis"><button data-v="m1">🎯 1 · Hold the Line</button><button data-v="m2">🎯 2 · Data Run</button><button data-v="m3">🎯 3 · Hive Buster</button></div></div>
     <div class="opt" style="flex-wrap:wrap"><span>Story</span><div class="seg" id="oStory"><button data-v="s1" data-t="📖 1 · Crash Landing">📖 1 · Crash Landing</button><button data-v="s2" data-t="📖 2 · Lost Signal">📖 2 · Lost Signal</button><button data-v="s3" data-t="📖 3 · Walker Awakens">📖 3 · Walker Awakens</button><button data-v="s4" data-t="📖 4 · Hive Buster">📖 4 · Hive Buster</button><button data-v="s5" data-t="📖 5 · The Overlord">📖 5 · The Overlord</button></div></div>
     <div class="opt" style="flex-wrap:wrap"><span>Smashball team</span><div class="seg" id="oSide"><button data-v="troop">🪖 Troopers</button><button data-v="hero">🦸 Heroes</button></div><small style="flex-basis:100%;text-align:left;font:600 13px Rajdhani;color:#b9a9d6">Pick what your team plays as — the other team is the opposite</small></div>
-    <div class="opt" style="flex-wrap:wrap"><span>Map</span><div class="seg" id="oMap"><button data-v="mesa">Dusk Mesa</button><button data-v="city">Fallen City</button><button data-v="frost">Frostbite</button><button data-v="jungle">Temple</button><button data-v="acres">Atomic Acres</button><button data-v="gorge">⭐ Bastion Gorge</button><button data-v="docks">⭐ Dockside</button><button data-v="neon">🌃 Neon Heights</button><button data-v="ironworks">🏭 Ironworks</button><button data-v="outpost">❄️ Outpost Zero</button><button data-v="relic">🏜️ Relic Valley</button><button data-v="tidal">🏰 Tidal Fort</button><button data-v="dropzone">🏝️ Shatter Island</button></div><small id="mapDesc" style="flex-basis:100%;text-align:left;font:600 14px Rajdhani;color:#b9a9d6"></small></div>
+    <div class="opt" style="flex-wrap:wrap"><span>Map</span><button type="button" id="v23Browse" hidden>V24 / Browse maps · <span id="v23MapCurrent"></span></button><div class="seg" id="oMap"><button data-v="mesa">Dusk Mesa</button><button data-v="city">Fallen City</button><button data-v="frost">Frostbite</button><button data-v="jungle">Temple</button><button data-v="acres">Atomic Acres</button><button data-v="gorge">⭐ Bastion Gorge</button><button data-v="docks">⭐ Dockside</button><button data-v="neon">🌃 Neon Heights</button><button data-v="ironworks">🏭 Ironworks</button><button data-v="outpost">❄️ Outpost Zero</button><button data-v="relic">🏜️ Relic Valley</button><button data-v="tidal">🏰 Tidal Fort</button><button data-v="dropzone">🏝️ Shatter Island</button></div><small id="mapDesc" style="flex-basis:100%;text-align:left;font:600 14px Rajdhani;color:#b9a9d6"></small></div>
     <div class="opt"><span>Enemy skill</span><div class="seg" id="oDiff"><button data-v="easy">Easy</button><button data-v="normal" class="on">Normal</button><button data-v="hard">Legendary</button></div></div>
     <div class="opt"><span>Teams</span><div class="seg" id="oSize"><button data-v="4">4v4</button><button data-v="6" class="on">6v6</button><button data-v="8">8v8</button></div></div>
     <div class="opt"><span>Party Mode 🎉 <small style="opacity:.75">confetti headshots</small></span><div class="seg" id="oParty"><button data-v="on" class="on">On</button><button data-v="off">Off</button></div></div>
     <div class="opt"><span>Building</span><div class="seg" id="oBuild"><button data-v="on" class="on">On</button><button data-v="off">Zero Build</button></div></div>
     <div class="opt"><span>Gunships</span><div class="seg" id="oShips"><button data-v="on" class="on">On</button><button data-v="off">Off</button></div></div>
-    <div class="opt"><span>Graphics</span><div class="seg" id="oQ"><button data-v="high" class="on">High</button><button data-v="low">Low</button></div></div>
+    <div class="opt"><span>Graphics</span><div class="seg" id="oQ"><button data-v="high" class="on">High</button><button data-v="balanced">Balanced</button><button data-v="low">Low</button></div></div>
     <div class="opt"><span>Controller look speed</span><span style="display:flex;align-items:center;gap:8px"><input type="range" id="sens" min="1" max="10" step="1" style="width:130px" aria-label="Controller look speed"><b id="sensV" style="width:1.5em"></b></span></div>
   </div>
   <p id="padNote">🎮 Have an Xbox controller? Plug it in and press any button on it.</p>
@@ -189,6 +190,7 @@ body.touch #tip{bottom:auto!important;top:38%!important}
   <div class="keys"><span><kbd>WASD</kbd>move</span><span><kbd>Space</kbd>jump</span><span><kbd>Shift</kbd>sprint</span><span><kbd>Click</kbd>fire</span><span><kbd>Right-click</kbd>zoom</span><span><kbd>R</kbd>reload</span><span><kbd>E</kbd>pick up</span><span><kbd>G</kbd>grenade</span><span><kbd>Q</kbd>dash</span><span><kbd>Ctrl</kbd>/<kbd>H</kbd> combat dive · L3 twice on pad</span><span><kbd>Shift</kbd>+<kbd>V</kbd> shoulder charge</span><span><kbd>V</kbd> in the air · power slam</span><span><kbd>E</kbd> at a pole · zipline</span><span><kbd>F</kbd>armor ability</span><span><kbd>V</kbd>melee</span><span><kbd>1</kbd><kbd>2</kbd> / wheel swap</span><span><kbd>Tab</kbd>scores</span><span><kbd>E</kbd>drive vehicle</span><span><kbd>T</kbd>killstreak</span><span><kbd>Z</kbd>wall <kbd>C</kbd>ramp <kbd>X</kbd>floor</span></div>
   <div class="keys"><span>🎮 <b>RT</b> fire</span><span><b>LT</b> zoom</span><span><b>A</b> jump</span><span><b>B</b> melee</span><span><b>X</b> reload · hold to pick up</span><span><b>Y</b> swap</span><span><b>LB</b> dash</span><span><b>B</b> in the air · power slam</span><span><b>R3</b> grenade</span><span><b>RB</b> armor ability</span><span><b>Hold X</b> drive / exit vehicle</span><span><b>D-pad ↑</b> killstreak</span><span><b>D-pad ← → ↓</b> wall · ramp · floor</span></div>
 </div></div>
+<dialog id="v23Maps" aria-labelledby="v23SelectTitle"><div class="v23-shell"><div class="v23-head"><div><div class="v23-kicker">Planetfall v24 / Map selection</div><h2 id="v23SelectTitle">Level selector</h2></div><button type="button" id="v23Close">Close</button></div><div class="v23-feature"><img id="v23Hero" draggable="false" alt=""><div><span class="v23-kicker" id="v23MapNumber"></span><div id="v23MapName" aria-live="polite"></div><p id="v23Terrain"></p></div></div><div id="v23Cards" role="group" aria-label="Available maps"></div><div class="v23-footer"><div class="v23-actions"><button type="button" id="v23Prev">Previous</button><button type="button" id="v23Next">Next</button></div><div class="v23-actions"><button type="button" id="v23Select">Select map</button><button type="button" id="v23Deploy">Deploy…</button></div><div class="v23-help">Tap or swipe • Arrows to browse • Xbox: A Select, B Back, Start Deploy</div></div></div></dialog>
 <div class="ov" id="ovLoad" hidden><div class="card load"><h2>LOADOUT</h2>
   <div class="lgrid"><canvas id="pv" width="260" height="340" aria-label="Soldier preview"></canvas><div id="lrows"></div></div>
   <button class="play" id="bDeploy" style="margin-top:14px">DEPLOY</button><p class="sub" style="font-size:15px;margin:10px 0 0">🎮 D-pad ↑↓ pick a row · ←→ change · A deploy</p></div></div>
@@ -207,25 +209,29 @@ window.addEventListener('error',e=>{__errs.push((e.message||'error')+' @'+(e.lin
 <script src="js/SkeletonUtils.js"></script>
 <script src="js/suit.js"></script>
 <script src="js/post.js"></script>
+<script src="js/v24.js"></script>
+<script src="js/v23-visual.js"></script>
+<script src="js/v23-selector.js"></script>
 <script>
 {
 const $=id=>document.getElementById(id),V3=THREE.Vector3;
 const rnd=(a,b)=>a+Math.random()*(b-a),clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),ri=(a,b)=>Math.floor(rnd(a,b+1));
 function mulberry(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 let sr=mulberry(7041);const srn=(a,b)=>a+sr()*(b-a);
-let opt={diff:'normal',size:6,party:'on',ships:'on',q:'high',map:'mesa',build:'on',mode:'slayer',bside:'troop'};let MODE='slayer';try{Object.assign(opt,JSON.parse(localStorage.getItem('pf-opt')||'{}'))}catch(e){}
+let opt={diff:'normal',size:6,party:'on',ships:'on',q:'balanced',map:'neon',build:'on',mode:'slayer',bside:'troop'};let MODE='slayer';try{Object.assign(opt,JSON.parse(localStorage.getItem('pf-opt')||'{}'))}catch(e){}
 const DIFF={easy:{acc:.24,pause:1.5,react:.6,dmg:.65},normal:{acc:.38,pause:1,react:1,dmg:1},hard:{acc:.55,pause:.7,react:1.5,dmg:1.2}};
 const D=()=>DIFF[opt.diff];
 
 /* ================= renderer ================= */
+if(new URLSearchParams(location.search).has('neon'))opt.map='neon';
 const cvs=$('c');
-const renderer=new THREE.WebGLRenderer({canvas:cvs,antialias:true,powerPreference:'high-performance'});cvs.addEventListener('webglcontextlost',e=>{__errs.push('GRAPHICS CARD RESET (webgl context lost) in mode '+(typeof MODE!=='undefined'?MODE:'?'));showErr()});cvs.addEventListener('webglcontextrestored',()=>{__errs.push('graphics restored');showErr()});
+const renderer=new THREE.WebGLRenderer({canvas:cvs,antialias:opt.q==='high',powerPreference:'high-performance'});cvs.addEventListener('webglcontextlost',e=>{__errs.push('GRAPHICS CARD RESET (webgl context lost) in mode '+(typeof MODE!=='undefined'?MODE:'?'));showErr()});cvs.addEventListener('webglcontextrestored',()=>{__errs.push('graphics restored');showErr()});
 renderer.outputEncoding=THREE.sRGBEncoding;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.1;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
 const scene=new THREE.Scene();const HOR=0xe9a77f;scene.fog=new THREE.Fog(HOR,90,320);
 const camera=new THREE.PerspectiveCamera(75,1,.05,900);camera.rotation.order='YXZ';scene.add(camera);
-function resize(){renderer.setSize(innerWidth,innerHeight,false);camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();if(typeof postResize==='function')postResize()}
+function resize(){renderer.setPixelRatio(PF24.scale(opt.q));renderer.setSize(innerWidth,innerHeight,false);camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();if(typeof postResize==='function')postResize()}
 addEventListener('resize',resize);
-function applyQ(){const hi=opt.q==='high';renderer.setPixelRatio(Math.min(devicePixelRatio||1,hi?1.5:.8));renderer.shadowMap.enabled=hi;sun.shadow.mapSize.set(hi?2048:512,hi?2048:512);
+function applyQ(){const hi=opt.q==='high';renderer.setPixelRatio(PF24.scale(opt.q));renderer.shadowMap.enabled=hi;sun.shadow.mapSize.set(hi?2048:512,hi?2048:512);
   if(typeof postQ==='function')postQ();if(sun.shadow.map){sun.shadow.map.dispose();sun.shadow.map=null}scene.traverse(o=>{if(o.material)[].concat(o.material).forEach(m=>m.needsUpdate=true)});resize()}
 
 /* ================= world ================= */
@@ -597,7 +603,7 @@ const MAPS={
    mkm(BOX,mat(LIN(0x2a2e36),1),10,2,62,60,14,14,false);mkm(BOX,mat(LIN(0x8a2a22),1),10,-3.5,62,60.4,3,14.4,false);mkm(BOX,mat(LIN(0xd8d8d0),1),28,11,62,10,8,10,false);
    for(const[x,z]of[[-30,-8],[30,8],[-30,8],[30,-8],[0,20],[0,-14]])lampAt(x,z);
    scatter(10,400,2,38,(x,z)=>crateAt(x,z,0x6a5a3a))}},
- neon:{n:'Neon Heights',d:'Fortnite × CoD · night city block · 3 lanes · enterable neon shops · rooftops',seed:5151,bx:42,bound:52,area:44,center:8,
+ neon:{n:'Neon Heights',d:'Breakwater Row  /  3 lanes  /  night market  /  roof access',seed:5151,bx:42,bound:52,area:44,center:8,
   h:(x,z)=>.03*Math.sin(x*.4)*Math.cos(z*.3),
   color:(c,x,z,y,n)=>{const az=Math.abs(z);if(az>15&&az<17||Math.abs(x)>36&&Math.abs(x)<38)c.setHSL(.6,.04,.32+n*.04);else if(Math.abs(az-7.5)<.12&&Math.abs(x)<34&&(Math.floor(x/2)%2===0))c.setHSL(.13,.8,.55);else c.setHSL(.66,.1,.24+n*.05)},
   sky:[0x070a1e,0x1c2450,0x5a3a7a],fog:[0x2a2648,60,220],hemi:[0x9aa0e8,0x3a3450,1.05],sun:[0xb8c4ff,1.05,[40,60,-30]],moon:true,stars:true,water:0x10203a,
@@ -688,7 +694,12 @@ function buildMap(id){const M=MAPS[id]||MAPS.mesa;MAPID=MAPS[id]?id:'mesa';
   {const g=new THREE.PlaneGeometry(M.size||220,M.size||220,M.seg||140,M.seg||140);g.rotateX(-Math.PI/2);const p=g.attributes.position,cs=[],c=new THREE.Color();
     for(let i=0;i<p.count;i++){const x=p.getX(i),z=p.getZ(i),y=H(x,z);p.setY(i,y);M.color(c,x,z,y,sr());c.convertSRGBToLinear();cs.push(c.r,c.g,c.b)}
     g.setAttribute('color',new THREE.Float32BufferAttribute(cs,3));g.computeVertexNormals();const t=new THREE.Mesh(g,terrainMat(MAPID));t.receiveShadow=true;add(t)}
-  MANQ.length=0;tags.length=0;BLDS=[];townG=null;M.build();boxBuild();skullBuild();propsBuild(MAPID);ringTown();scatterBuild(MAPID);cloudsSet(MAPID);
+  MANQ.length=0;tags.length=0;BLDS=[];townG=null;
+  const terrain=WG.children[WG.children.length-1], first=WG.children.length;
+  M.build();
+  if(MAPID==='neon'&&PF24.active)PF24.add(THREE,WG,H,terrain,WG.children.slice(first),scene,setSky,SKYU,FOGU);
+  boxBuild();skullBuild();propsBuild(MAPID);ringTown();scatterBuild(MAPID);cloudsSet(MAPID);
+  if(MAPID==='neon'&&!PF24.active&&new URLSearchParams(location.search).get('visual')!=='v22')window.PF23Visual?.add(THREE,WG,H);
   for(const p of PADS){const y=p.y0!=null?p.y0:H(p.x,p.z);p.y=y;const base=new THREE.Mesh(new THREE.CylinderGeometry(1.3,1.5,.25,20),mat(0x3a3f4a));base.position.set(p.x,y+.1,p.z);base.receiveShadow=true;add(base);
     const ring=new THREE.Mesh(new THREE.TorusGeometry(1.25,.06,6,32),glow(p.k==='rocket'||p.k==='sniper'||p.k==='blade'?0xffb25a:0x5fd3ff));ring.rotation.x=Math.PI/2;ring.position.set(p.x,y+.25,p.z);add(ring);
     p.model=gunModel(p.k,1.4);p.model.position.set(p.x,y+1.2,p.z);add(p.model);p.avail=true;p.t=0;p.ring=ring;p.base=base;circles.push({x:p.x,z:p.z,r:.01,top:y})}
@@ -1552,7 +1563,7 @@ $('bResume').onclick=resume;$('bQuit').onclick=toMenu;$('bMenu').onclick=toMenu;
 function seg(id,key,fn){for(const b of document.querySelectorAll('#'+id+' button')){b.classList.toggle('on',String(opt[key])===b.dataset.v);b.onclick=()=>{opt[key]=key==='size'?+b.dataset.v:b.dataset.v;
   try{localStorage.setItem('pf-opt',JSON.stringify(opt))}catch(e){}document.querySelectorAll('#'+id+' button').forEach(x=>x.classList.toggle('on',x===b));fn&&fn()}}}
 const syncMode=()=>{document.querySelectorAll('#oMode button,#oMis button,#oStory button').forEach(x=>x.classList.toggle('on',x.dataset.v===opt.mode));$('modeDesc').textContent=MODES[opt.mode]?MODES[opt.mode].d:''};seg('oMode','mode',syncMode);seg('oMis','mode',syncMode);seg('oStory','mode',syncMode);document.querySelectorAll('#oStory button').forEach((b,i)=>{const f=b.onclick;b.onclick=()=>{if(i>0&&!storyDone()[STORY[i-1]]){tip('🔒 Beat Chapter '+i+' first',1.6);return}f()}});setTimeout(storyMarks,0);setTimeout(touchInit,0);seg('oSide','bside');syncMode();misMarks();$('modeDesc').textContent=MODES[opt.mode]?MODES[opt.mode].d:'';seg('oMap','map',()=>buildMap(opt.map));seg('oBuild','build');seg('oDiff','diff');seg('oSize','size');seg('oParty','party');seg('oShips','ships');seg('oQ','q',applyQ);
-$('bPlay').onclick=()=>{audio();openLoad('start')};$('bAgain').onclick=()=>{audio();storyAdvance();openLoad('start')};
+$('bPlay').onclick=()=>{audio();openLoad('start')};window.PF23Selector?.init(MAPS,opt);$('bAgain').onclick=()=>{audio();storyAdvance();openLoad('start')};
 
 /* ================= gamepad ================= */
 const pad={on:false,lx:0,ly:0,rx:0,ry:0,rt:false,lt:false,sprint:false,prev:[],xT:-1};let lastPad=false;
@@ -1606,14 +1617,15 @@ function touchFrame(dt){if(!TOUCH.on)return;touchAssist(dt||1/60);const live=sta
 function touchFull(){if(!TOUCH.on)return;try{const d=document.documentElement;if(!document.fullscreenElement&&d.requestFullscreen)d.requestFullscreen({navigationUI:'hide'}).then(()=>{try{screen.orientation.lock('landscape').catch(()=>{})}catch(e){}}).catch(()=>{})}catch(e){}}
 function getPad(){let g=null;try{g=[...(navigator.getGamepads?navigator.getGamepads():[])].find(x=>x&&x.connected)||null}catch(e){}if(!g&&TOUCH.on&&state==='play')return VP;return g}
 function rumble(d,st,wk){if(!lastPad)return;try{const g=getPad();g&&g.vibrationActuator&&g.vibrationActuator.playEffect('dual-rumble',{duration:d*1000,strongMagnitude:st,weakMagnitude:wk})}catch(e){}}
-function padUI(){if(TOUCH.on&&!(navigator.getGamepads&&[...navigator.getGamepads()].some(x=>x&&x.connected)))return;$('padNote').textContent=pad.on?'🎮 Controller connected — press A to deploy':'🎮 Have an Xbox controller? Plug it in and press any button on it.';$('padNote').style.color=pad.on?'#9cff9c':''}
+function padUI(){if(TOUCH.on&&!(navigator.getGamepads&&[...navigator.getGamepads()].some(x=>x&&x.connected)))return;$('padNote').textContent=pad.on?'🎮 Controller connected — Y browse maps · A deploy':'🎮 Have an Xbox controller? Plug it in and press any button on it.';$('padNote').style.color=pad.on?'#9cff9c':''}
 function pollPad(){const gp=getPad();
-  if(!gp){if(pad.on){pad.on=false;padUI()}pad.lx=pad.ly=pad.rx=pad.ry=0;pad.rt=pad.lt=pad.sprint=false;return}
-  if(!pad.on){pad.on=true;padUI()}
+  if(!gp){if(pad.on){pad.on=false;padUI();window.PF23Selector?.disconnect();if(state==='menu')pad.prev=[]}pad.lx=pad.ly=pad.rx=pad.ry=0;pad.rt=pad.lt=pad.sprint=false;return}
+  if(!pad.on){pad.on=true;padUI();if(state==='menu')pad.prev=gp.buttons.map(x=>x.pressed||x.value>.5)}
   const b=i=>!!(gp.buttons[i]&&(gp.buttons[i].pressed||gp.buttons[i].value>.5)),pr=i=>b(i)&&!pad.prev[i],rl=i=>!b(i)&&pad.prev[i];
   pad.lx=dzn(gp.axes[0]||0);pad.ly=dzn(gp.axes[1]||0);pad.rx=dzn(gp.axes[2]||0);pad.ry=dzn(gp.axes[3]||0);pad.rt=b(7);pad.lt=b(6);
   if(gp.buttons.some(x=>x.pressed)||pad.lx||pad.ly||pad.rx||pad.ry)lastPad=true;
   pad.a=b(0);for(const[bi,code]of[[12,'ArrowUp'],[13,'ArrowDown'],[14,'ArrowLeft'],[15,'ArrowRight'],[1,'KeyB'],[0,'KeyA']])if(pr(bi))konFeed(code);
+  if(!loadOpen&&window.PF23Selector?.pad(state,gp,pr,b,performance.now())){pad.prev=gp.buttons.map(x=>x.pressed||x.value>.5);return}
   if(loadOpen){if(pr(12))loMove(-1);if(pr(13))loMove(1);if(pr(14))loChange(-1);if(pr(15))loChange(1);if(pr(0)||pr(9))deploy();pad.prev=gp.buttons.map(x=>x.pressed||x.value>.5);return}
   if(state==='play'){
     if(pr(3)&&!P.alive){openLoad('respawn');pad.prev=gp.buttons.map(x=>x.pressed||x.value>.5);return}
@@ -2114,7 +2126,7 @@ applyQ();buildVM();
 
 postQ();
 let last=performance.now();
-function loop(now){const dt=Math.min(.05,(now-last)/1000);last=now;pollPad();touchFrame(dt);update(dt);if(CINE)cineUpdate(dt);{const se=$('sub');if(se._t>0){se._t-=dt;if(se._t<=0)se.style.opacity=0}}
+function loop(now){PF24.adapt(renderer,opt.q,now-last,state==='play');const dt=Math.min(.05,(now-last)/1000);last=now;pollPad();touchFrame(dt);update(dt);if(CINE)cineUpdate(dt);{const se=$('sub');if(se._t>0){se._t-=dt;if(se._t<=0)se.style.opacity=0}}
   if(state==='menu'){vm.visible=false;const a=time*.05;camera.position.set(Math.cos(a)*50,20,Math.sin(a)*50);camera.lookAt(0,4,0);sky.position.copy(camera.position);SKYU.uTime.value=time;skyG.position.copy(camera.position);sun.position.set(SUNOFF.x,SUNOFF.y,SUNOFF.z);sun.target.position.set(0,0,0)}
   if(VD)vdUpdate(dt);try{draw(dt)}catch(err){__errs.push('draw: '+(err&&err.message||err));showErr();if(window.heroFallback&&!heroSafe)heroFallback('draw')}if(loadOpen&&pvM){pvM.rotation.y+=dt*.8;pvR.render(pvS,pvC)}requestAnimationFrame(loop)}
 requestAnimationFrame(loop);
@@ -2123,5 +2135,5 @@ window.__pf={TOUCH,VP,touchFrame,camera,chest,buildVM,get inv(){return inv},get 
   info:()=>({state,score:{...score},target,timeLeft:Math.round(timeLeft),pk:P.kills,pd:P.deaths,alive:units.filter(u=>u.alive).length,ships:ships.map(s=>s.alive?Math.round(s.hp):'down'),projs:projs.length,inv:inv.map(i=>i.k)})};
 }
 </script>
-<script>if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{})</script></body>
+<script>if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'||location.hostname==='127.0.0.1'))navigator.serviceWorker.register('sw.js').catch(()=>{})</script></body>
 </html>

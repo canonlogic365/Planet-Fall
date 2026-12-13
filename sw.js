@@ -1,6 +1,10 @@
-// Network first, cache as fallback: always plays the newest version online, still loads offline.
-const C='pf-v1';
-self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(C).then(c=>c.addAll(['./','index.html','manifest.json','vendor/three.min.js'])))});
-self.addEventListener('activate',e=>e.waitUntil(clients.claim()));
-self.addEventListener('fetch',e=>{if(e.request.method!=='GET')return;
- e.respondWith(fetch(e.request).then(r=>{const cp=r.clone();caches.open(C).then(c=>c.put(e.request,cp));return r}).catch(()=>caches.match(e.request)))});
+// Release cache stays separate from v22; no cache storage is cleared.
+const CACHE='pf-v24-row-2';
+const levels=['mesa','city','frost','jungle','acres','gorge','docks','neon','ironworks','outpost','relic','tidal','dropzone'];
+const shell=['./','index.html','manifest.json','icon-192.png','icon-512.png','vendor/three.min.js','js/GLTFLoader.js','js/SkeletonUtils.js','js/post.js','js/suit.js','js/v24.js','tex/asphalt.jpg','js/v23-visual.js','js/v23-selector.js','js/v23-selector.css',...levels.map(id=>'thumbs/'+id+'.jpg')];
+self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(shell.map(p=>new Request(p,{cache:'reload'})))).then(()=>self.skipWaiting())));
+self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
+self.addEventListener('fetch',e=>{const url=new URL(e.request.url);if(e.request.method!=='GET'||url.origin!==self.location.origin||!url.href.startsWith(self.registration.scope))return;
+ e.respondWith(caches.open(CACHE).then(cache=>fetch(e.request).then(r=>{if(r.ok){const saved=r.clone();e.waitUntil(cache.put(e.request,saved).catch(()=>{}));}return r;})
+  .catch(async()=> (await cache.match(e.request,{ignoreSearch:e.request.mode==='navigate'})) || (e.request.mode==='navigate'?await cache.match('index.html'):null) || Response.error())));
+});
